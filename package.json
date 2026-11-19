@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "start": "servor --reload"
+    "start": "servor . index.html 4173 --reload"
   },
   "dependencies": {
     "servor": "^4.0.2"

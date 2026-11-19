@@ -225,6 +225,244 @@ footer {
     padding: 1rem;
   }
 }
+
+.site-header {
+  height: auto;
+  min-height: 130px;
+}
+
+.header-container {
+  max-width: 1200px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  position: relative;
+}
+
+.site-logo {
+  color: var(--color-primary);
+  font-size: 2.2rem;
+  font-weight: var(--font-black);
+  text-decoration: none;
+}
+
+.main-nav {
+  flex: 1;
+  justify-content: center;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.theme-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 62px;
+  min-width: 62px;
+  height: 38px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.theme-toggle .sun-icon,
+.theme-toggle .moon-icon {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dark-mode {
+  background: #111827;
+  color: #f9fafb;
+}
+
+.dark-mode .site-header {
+  background: #1f2937;
+  border-bottom-color: #374151;
+}
+
+.dark-mode header p,
+.dark-mode section,
+.dark-mode main,
+.dark-mode .experience-card,
+.dark-mode .education-card,
+.dark-mode nav a {
+  color: #f9fafb;
+  background: #1f2937;
+  border-color: #374151;
+}
+
+.dark-mode .theme-toggle {
+  background: #374151;
+  border-color: #6b7280;
+}
+
+.dark-mode .theme-toggle .sun-icon {
+  opacity: 0.35;
+  transform: rotate(-30deg);
+}
+
+.dark-mode .theme-toggle .moon-icon {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+html:not(.dark-mode) .theme-toggle .sun-icon {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+html:not(.dark-mode) .theme-toggle .moon-icon {
+  opacity: 0.35;
+}
+
+#skills-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.skill-card {
+  min-height: 280px;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  background: white;
+}
+
+.skill-card img {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 0.8rem;
+  border: none;
+  border-radius: 0;
+}
+
+.skill-card h3 {
+  color: var(--color-primary);
+  margin-bottom: 0.25rem;
+}
+
+.skill-level {
+  text-transform: capitalize;
+  font-weight: var(--font-bold);
+  color: var(--color-secondary);
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.skill-tags li {
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--color-light);
+  color: var(--color-dark);
+  font-size: 0.85rem;
+}
+
+.dark-mode .skill-card,
+.dark-mode .skill-tags li {
+  background: #1f2937;
+  color: #f9fafb;
+  border-color: #374151;
+}
+
+.menu-toggle {
+  display: none;
+  width: 42px;
+  height: 42px;
+  padding: 8px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--color-dark);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 150px;
+  }
+
+  .header-container {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .main-nav {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.35s ease;
+  }
+
+  .main-nav.active {
+    display: flex;
+    max-height: 240px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .nav-links {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .nav-links li,
+  .nav-links a {
+    width: 100%;
+  }
+}
 .about-page {
   padding: 2rem 0;
 }
