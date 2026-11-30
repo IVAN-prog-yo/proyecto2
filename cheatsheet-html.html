@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheatsheet HTML5 | Mi Portfolio</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <main class="cheatsheet-page">
+    <h1 class="page-heading">Cheatsheet de HTML5</h1>
+    <p class="section-intro">Estructura y elementos esenciales para crear documentos web semánticos y accesibles.</p>
+    <nav class="cheatsheet-nav" aria-label="Índice de HTML5">
+      <a href="#estructura">Estructura</a><a href="#semantica">Semántica</a><a href="#texto">Texto y enlaces</a><a href="#formularios">Formularios</a><a href="#accesibilidad">Accesibilidad</a>
+    </nav>
+    <div class="cheatsheet-content">
+      <section id="estructura">
+        <h2>Estructura de un documento</h2>
+        <p>Un documento HTML declara su tipo, idioma, metadatos y contenido visible. El atributo <code>lang</code> ayuda a lectores de pantalla y motores de búsqueda.</p>
+        <pre><code>&lt;!doctype html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+    &lt;title&gt;Título de la página&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Contenido principal&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+      </section>
+      <section id="semantica">
+        <h2>Elementos semánticos</h2>
+        <p>Elige elementos según el significado del contenido, no solo por su apariencia. Esto mejora la navegación, accesibilidad y mantenimiento.</p>
+        <ul><li><code>&lt;header&gt;</code> y <code>&lt;footer&gt;</code>: cabecera y pie de una página o sección.</li><li><code>&lt;nav&gt;</code>: conjunto de enlaces de navegación.</li><li><code>&lt;main&gt;</code>: contenido principal único de la página.</li><li><code>&lt;article&gt;</code> y <code>&lt;section&gt;</code>: contenido independiente y agrupaciones temáticas.</li><li><code>&lt;aside&gt;</code>: contenido complementario relacionado.</li></ul>
+        <pre><code>&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Un artículo&lt;/h2&gt;
+    &lt;p&gt;Contenido independiente.&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;</code></pre>
+      </section>
+      <section id="texto">
+        <h2>Texto, listas y enlaces</h2>
+        <p>Usa encabezados en orden jerárquico, párrafos para texto y enlaces con un propósito comprensible.</p>
+        <pre><code>&lt;h1&gt;Guía de viaje&lt;/h1&gt;
+&lt;p&gt;Prepara tu próxima aventura.&lt;/p&gt;
+&lt;ul&gt;
+  &lt;li&gt;Documentación&lt;/li&gt;
+  &lt;li&gt;Equipaje&lt;/li&gt;
+&lt;/ul&gt;
+&lt;a href="https://example.com"&gt;Consultar la guía&lt;/a&gt;</code></pre>
+      </section>
+      <section id="formularios">
+        <h2>Formularios</h2>
+        <p>Asocia cada control con una etiqueta visible. El tipo de entrada adecuado facilita la validación y ofrece el teclado correcto en móviles.</p>
+        <pre><code>&lt;form action="/suscripcion" method="post"&gt;
+  &lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
+  &lt;input id="correo" name="correo" type="email" required&gt;
+  &lt;button type="submit"&gt;Suscribirme&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+      </section>
+      <section id="accesibilidad">
+        <h2>Accesibilidad básica</h2>
+        <ul><li>Añade texto alternativo descriptivo a imágenes informativas; usa <code>alt=""</code> para imágenes decorativas.</li><li>Usa botones para acciones y enlaces para navegación.</li><li>Mantén un orden de encabezados lógico y controles accesibles con teclado.</li><li>Proporciona etiquetas, instrucciones y mensajes claros en formularios.</li></ul>
+        <pre><code>&lt;img src="grafico.png" alt="Ventas por trimestre de enero a diciembre"&gt;</code></pre>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>

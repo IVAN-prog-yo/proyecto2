@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheatsheet CSS3 | Mi Portfolio</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <main class="cheatsheet-page">
+    <h1 class="page-heading">Cheatsheet de CSS3</h1>
+    <p class="section-intro">Conceptos y patrones esenciales para dar estilo a interfaces web adaptables.</p>
+    <nav class="cheatsheet-nav" aria-label="Índice de CSS3">
+      <a href="#selectores">Selectores</a><a href="#cascada">Cascada y caja</a><a href="#flexbox">Flexbox</a><a href="#grid">Grid</a><a href="#responsive">Responsive</a>
+    </nav>
+    <div class="cheatsheet-content">
+      <section id="selectores">
+        <h2>Selectores y reglas</h2>
+        <p>Una regla combina un selector con declaraciones. Las clases son reutilizables; los identificadores deben ser únicos.</p>
+        <pre><code>/* Selector de elemento, clase y estado */
+body { font-family: sans-serif; }
+.card { padding: 1rem; }
+.card:hover { transform: translateY(-2px); }
+#principal { max-width: 70rem; }</code></pre>
+      </section>
+      <section id="cascada">
+        <h2>Cascada y modelo de caja</h2>
+        <p>La cascada resuelve conflictos por origen, importancia, especificidad y orden. Con <code>border-box</code>, el ancho incluye contenido, relleno y borde.</p>
+        <pre><code>*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ddd;
+  margin-block: 1rem;
+}</code></pre>
+      </section>
+      <section id="flexbox">
+        <h2>Flexbox</h2>
+        <p>Flexbox distribuye elementos en una dimensión. Utiliza <code>justify-content</code> para el eje principal y <code>align-items</code> para el eje transversal.</p>
+        <pre><code>.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}</code></pre>
+      </section>
+      <section id="grid">
+        <h2>CSS Grid</h2>
+        <p>Grid organiza contenido en filas y columnas y resulta útil para layouts bidimensionales.</p>
+        <pre><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}</code></pre>
+      </section>
+      <section id="responsive">
+        <h2>Diseño responsive y variables</h2>
+        <p>Empieza por un diseño flexible y añade media queries cuando el contenido lo necesite. Las variables personalizadas centralizan valores compartidos.</p>
+        <pre><code>:root {
+  --color-accent: #2563eb;
+  --space: 1rem;
+}
+
+.content {
+  padding: var(--space);
+}
+
+@media (min-width: 48rem) {
+  .content { padding: calc(var(--space) * 2); }
+}</code></pre>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>
