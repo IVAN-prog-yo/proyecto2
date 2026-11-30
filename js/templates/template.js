@@ -12,6 +12,8 @@ export const header = `
       <nav class="main-nav" aria-label="Navegación principal">
         <ul class="nav-links">
           <li><a href="index.html">Inicio</a></li>
+          <li><a href="index.html#cheatsheets">Cheatsheets</a></li>
+          <li><a href="recursos.html">Recursos</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>

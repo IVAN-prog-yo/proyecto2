@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cheatsheet JavaScript | Mi Portfolio</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <div id="header"></div>
+  <main class="cheatsheet-page">
+    <h1 class="page-heading">Cheatsheet de JavaScript</h1>
+    <p class="section-intro">Una referencia rápida para escribir JavaScript moderno e interactuar con la web.</p>
+    <nav class="cheatsheet-nav" aria-label="Índice de JavaScript">
+      <a href="#variables">Variables</a><a href="#funciones">Funciones</a><a href="#arrays">Arrays</a><a href="#dom">DOM y eventos</a><a href="#asincronia">Asincronía</a><a href="#modulos">Módulos</a>
+    </nav>
+    <div class="cheatsheet-content">
+      <section id="variables">
+        <h2>Variables y tipos</h2>
+        <p>Usa <code>const</code> por defecto y <code>let</code> cuando debas reasignar. Los tipos primitivos incluyen string, number, boolean, null, undefined, bigint y symbol.</p>
+        <pre><code>const nombre = "Ada";
+let intentos = 0;
+const estaActivo = true;
+intentos += 1;</code></pre>
+      </section>
+      <section id="funciones">
+        <h2>Funciones</h2>
+        <p>Las funciones flecha son expresiones concisas; las funciones declaradas se elevan dentro de su ámbito.</p>
+        <pre><code>function sumar(a, b) {
+  return a + b;
+}
+
+const duplicar = (numero) =&gt; numero * 2;
+console.log(sumar(2, duplicar(3)));</code></pre>
+      </section>
+      <section id="arrays">
+        <h2>Arrays y objetos</h2>
+        <p>Transforma colecciones con métodos como <code>map</code>, <code>filter</code> y <code>find</code>. La desestructuración permite extraer propiedades y valores.</p>
+        <pre><code>const personas = [
+  { nombre: "Ada", activa: true },
+  { nombre: "Linus", activa: false }
+];
+
+const nombresActivos = personas
+  .filter((persona) =&gt; persona.activa)
+  .map(({ nombre }) =&gt; nombre);</code></pre>
+      </section>
+      <section id="dom">
+        <h2>DOM y eventos</h2>
+        <p>Selecciona elementos y escucha eventos. Prefiere <code>textContent</code> para insertar texto sin interpretarlo como HTML.</p>
+        <pre><code>const boton = document.querySelector("#guardar");
+const estado = document.querySelector("#estado");
+
+boton.addEventListener("click", () =&gt; {
+  estado.textContent = "Cambios guardados";
+});</code></pre>
+      </section>
+      <section id="asincronia">
+        <h2>Promesas y async/await</h2>
+        <p><code>async</code> devuelve una promesa y <code>await</code> permite esperar su resultado. Comprueba los errores de red y las respuestas HTTP.</p>
+        <pre><code>async function cargarDatos() {
+  const respuesta = await fetch("/api/datos");
+  if (!respuesta.ok) {
+    throw new Error(`Error HTTP: ${respuesta.status}`);
+  }
+  return respuesta.json();
+}</code></pre>
+      </section>
+      <section id="modulos">
+        <h2>Módulos</h2>
+        <p>Los módulos ES separan responsabilidades y exponen únicamente lo necesario con <code>export</code> e <code>import</code>.</p>
+        <pre><code>// utils.js
+export const saludar = (nombre) =&gt; `Hola, ${nombre}`;
+
+// app.js
+import { saludar } from "./utils.js";
+console.log(saludar("Ada"));</code></pre>
+      </section>
+    </div>
+  </main>
+  <div id="footer"></div>
+</body>
+</html>
